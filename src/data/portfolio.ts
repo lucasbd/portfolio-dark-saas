@@ -13,15 +13,33 @@ export const projetos: Projeto[] = [
     categoria: "IA · Serverless",
     descricao:
       "Assistente de voz e tela para Echo Show que responde dúvidas operacionais com IA e busca em documentação (RAG).",
-    tecnologias: ["Alexa Skills Kit", "APL", "AWS Lambda", "Node.js", "OpenAI", "RAG", "BigQuery", "Amazon SES"],
+    tecnologias: [
+    "Alexa Skills Kit",
+    "APL",
+    "AWS Lambda",
+    "Node.js",
+    "OpenAI RAG",
+    "BigQuery",
+    "OAuth2/JWT",
+    "Amazon SES",
+  ],
   },
   {
-    titulo: "Finance App",
-    categoria: "Full stack · Cloud",
-    descricao:
-      "Aplicação de finanças pessoais com autenticação, isolamento de dados por usuário, relatórios e insights automáticos.",
-    tecnologias: ["React", "TypeScript", "Tailwind", "Supabase", "RLS", "Cloudflare Pages"],
-  },
+  titulo: "Finance App",
+  categoria: "Full stack · Cloud",
+  descricao:
+    "Finanças pessoais com autenticação, parcelamento preciso em centavos, orçamento por categoria com alertas, relatórios com gráficos e exportação para Excel.",
+  tecnologias: [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Supabase Auth",
+    "PostgreSQL + RLS",
+    "Recharts",
+    "ExcelJS",
+    "Cloudflare Pages",
+  ],
+},
   {
     titulo: "IT Tools",
     categoria: "Automação · Infra",
@@ -35,12 +53,14 @@ export const projetos: Projeto[] = [
 export const tecnologias: string[] = [
   "AWS",
   "Google Cloud",
+  "Cloudflare",
   "OpenAI",
   "Node.js",
   "React",
   "TypeScript",
-  "Supabase",
-  "Cloudflare",
+  "PostgreSQL",
+  "Git",
+  "PowerShell",
 ]
 
 // Dados pessoais usados na Navbar, no Hero e no Contato

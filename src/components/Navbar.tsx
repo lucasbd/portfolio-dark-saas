@@ -11,7 +11,7 @@ export default function Navbar() {
         <header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur">
             <nav
                 aria-label="Navegação Principal"
-                className="mx-auto flex max-w-5x1 items-center justify-between px-6 py-4"
+                className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4"
             >
                 <a href="#inicio" className="font-semibold text-zinc-50">
                     {perfil.nome}
