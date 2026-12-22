@@ -11,7 +11,7 @@ export default function App() {
             nuvem
           </span>
         </h1>
-        <p className="mt-3 text-zinc-400">Tailwind funcionando ✅</p>
+        <p className="mt-3 text-zinc-400">Deploy automático funcionando 🚀</p>
       </div>
     </main>
   )
