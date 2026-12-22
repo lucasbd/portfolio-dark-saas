@@ -10,7 +10,7 @@ export default function Hero () {
             </span>
             <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">
                 Do código à{" "}
-                <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
                     nuvem
                 </span>
                 , com automação e IA
