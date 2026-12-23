@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Stack from "./components/Stack";
 import Projetos from "./components/Projetos";
+import Contato from "./components/Contato";
 
 
 export default function App() {
@@ -12,6 +13,7 @@ export default function App() {
         <Hero />
         <Stack />
         <Projetos />
+        <Contato />
       </main>
     </div>
   )
