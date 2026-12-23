@@ -68,4 +68,5 @@ export const perfil = {
     nome: "Lucas Oliveira",
     github: "https://github.com/lucasbd",
     linkedin: "https://www.linkedin.com/in/oliveira-lucas/",
+    repositorio: "https://github.com/lucasbd/portfolio-dark-saas",
 }
