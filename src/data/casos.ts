@@ -18,7 +18,8 @@ export interface EstudoDeCaso{
 export const toNaIlha: EstudoDeCaso = {
   slug: "to-na-ilha", 
   titulo: "Tô na Ilha: skill Alexa para editores de vídeo",
-  resumo: "Skill de voz e tela para Alexa Echo Show que dá a editores de vídeo acesso rápido a manuais e orientações e permite abrir chamados de suporte por voz, de forma guiada. Usada por cerca de 30 editores em 3 regionais: BH, Brasília e Recife.",
+  resumo:
+  "Skill de voz e tela para Alexa Echo Show que dá a editores de vídeo acesso rápido a manuais e orientações e permite abrir chamados de suporte por voz, de forma guiada. Utilizada por cerca de 30 editores.",
   contexto: "Projeto desenvolvido por mim, do zero, para a equipe de edição de vídeo. Foi minha primeira skill Alexa e a primeira vez que usei AWS Lambda, OAuth e BigQuery. Aprendi cada tecnologia durante o desenvolvimento, com a documentação da Amazon e o ChatGPT para gerar e depurar código.",
   problema: [
     "Abrir um chamado no portal corporativo era confuso, com muitas opções.",
@@ -60,7 +61,7 @@ export const toNaIlha: EstudoDeCaso = {
     "Mais chamados registrados: o que antes ficava no boca a boca ou em ligações passou a gerar registro.",
     "Abertura mais simples: o diálogo guiado substitui as várias opções do portal e ajuda novatos e quem troca de máquina.",
     "Autonomia: manuais e orientações ficam a uma pergunta de distância.",
-    "Adoção: cerca de 30 editores em BH, Brasília e Recife.",
+    "Adoção: cerca de 30 editores.",
   ],
   tecnologias: [
     "Alexa Skills Kit",
@@ -78,10 +79,7 @@ export const toNaIlha: EstudoDeCaso = {
     "Skill privada, implantada em modo de desenvolvimento e testada em Echo Show 8 pelo console de desenvolvedor da Amazon.",
     "Imagens e dados de exemplo são fictícios.",
   ],
-  proximasEvolucoes: [
-    "Migrar credenciais para um gerenciador de segredos.",
-    "Retomar a busca em documentos com uma arquitetura assíncrona, que contorne o limite de tempo.",
-  ],
+  proximasEvolucoes: [],
   midias: [], // prints ou vídeo com dados fictícios (Etapa C4)
 }
 

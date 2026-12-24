@@ -13,7 +13,7 @@ export const projetos: Projeto[] = [
   titulo: "Tô na Ilha",
   categoria: "IA · Serverless",
   descricao:
-    "Skill Alexa para Echo Show que dá a editores de vídeo acesso rápido a manuais e abre chamados de suporte por voz, de forma guiada. Usada por cerca de 30 editores em 3 regionais.",
+    "Skill Alexa para Echo Show que dá a editores de vídeo acesso rápido a manuais e abre chamados de suporte por voz, de forma guiada. Usada por cerca de 30 editores.",
   tecnologias: [
     "Alexa Skills Kit",
     "APL",
