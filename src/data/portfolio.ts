@@ -5,25 +5,27 @@ export interface Projeto {
   descricao: string
   tecnologias: string[]
   link?: string // "?" = opcional: nem todo projeto tem link público
+  caso?: string // slug do estudo de caso, se o projeto tiver uma página própria
 }
 
 export const projetos: Projeto[] = [
   {
-    titulo: "Tô na Ilha",
-    categoria: "IA · Serverless",
-    descricao:
-      "Assistente de voz e tela para Echo Show que responde dúvidas operacionais com IA e busca em documentação (RAG).",
-    tecnologias: [
+  titulo: "Tô na Ilha",
+  categoria: "IA · Serverless",
+  descricao:
+    "Skill Alexa para Echo Show que dá a editores de vídeo acesso rápido a manuais e abre chamados de suporte por voz, de forma guiada. Usada por cerca de 30 editores em 3 regionais.",
+  tecnologias: [
     "Alexa Skills Kit",
     "APL",
     "AWS Lambda",
     "Node.js",
-    "OpenAI RAG",
+    "Amazon SES",
     "BigQuery",
     "OAuth2/JWT",
-    "Amazon SES",
+    "OpenAI API",
   ],
-  },
+  caso: "to-na-ilha",
+},
   {
   titulo: "Finance App",
   categoria: "Full stack · Cloud",
