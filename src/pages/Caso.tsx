@@ -5,11 +5,18 @@ import SecaoCaso from "../components/SecaoCaso"
 import NaoEncontrado from "./NaoEncontrado"
 import Galeria from "../components/Galeria"
 import Conversa from "../components/Conversa"
+import { usePagina } from "../hooks/usePagina"
 
 
 export default function Caso() {
     const { slug } = useParams()
     const caso = slug ? buscarCaso(slug) : undefined
+
+usePagina(
+  caso ? `${caso.titulo} | Lucas Oliveira` : "Página não encontrada | Lucas Oliveira",
+  caso ? caso.resumo : "O endereço que você tentou abrir não existe.",
+  `/projetos/${slug ?? ""}`,
+)
 
     if (!caso) return <NaoEncontrado />
 

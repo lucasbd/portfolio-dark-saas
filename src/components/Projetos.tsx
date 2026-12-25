@@ -1,4 +1,5 @@
 import { projetos } from "../data/portfolio"
+import { Link } from "react-router-dom"
 
 export default function Projetos() {
   return (
@@ -26,15 +27,29 @@ export default function Projetos() {
               ))}
             </ul>
 
-            {projeto.link && (
-              <a
-                href={projeto.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto pt-5 text-sm font-medium text-blue-400 hover:text-blue-300"
-              >
-                Ver projeto →
-              </a>
+            {(projeto.caso || projeto.link) && (
+              <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm font-medium">
+                {projeto.caso && (
+                  <Link
+                    to={`/projetos/${projeto.caso}`}
+                    aria-label={`Ler estudo de caso: ${projeto.titulo}`}
+                    className="text-blue-400 transition hover:text-blue-300"
+                  >
+                    Ler estudo de caso →
+                  </Link>
+                )}
+
+                {projeto.link && (
+                  <a
+                    href={projeto.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-400 transition hover:text-zinc-50"
+                  >
+                    Ver projeto ↗
+                  </a>
+                )}
+              </div>
             )}
           </article>
         ))}
