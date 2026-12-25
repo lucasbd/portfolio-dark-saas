@@ -30,13 +30,13 @@ export const projetos: Projeto[] = [
   titulo: "Finance App",
   categoria: "Full stack · Cloud",
   descricao:
-    "Finanças pessoais com autenticação, parcelamento preciso em centavos, orçamento por categoria com alertas, relatórios com gráficos e exportação para Excel.",
+    "Finanças pessoais com autenticação, parcelamento preciso em centavos, limites mensais com alertas por cor, relatórios com gráficos e exportação em Excel e CSV.",
   tecnologias: [
     "React",
     "TypeScript",
-    "Vite",
     "Supabase Auth",
     "PostgreSQL + RLS",
+    "Edge Functions",
     "Recharts",
     "ExcelJS",
     "Cloudflare Pages",
