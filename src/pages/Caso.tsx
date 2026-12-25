@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom"
 import { buscarCaso } from "../data/casos"
 import SecaoCaso from "../components/SecaoCaso"
 import NaoEncontrado from "./NaoEncontrado"
+import Galeria from "../components/Galeria"
+import Conversa from "../components/Conversa"
 
 
 export default function Caso() {
@@ -62,6 +64,24 @@ export default function Caso() {
             <SecaoCaso titulo="A solução">
                 <p>{caso.solucao}</p>
             </SecaoCaso>
+
+
+            {caso.midias.length > 0 && (
+                <SecaoCaso titulo="Telas da skill">
+                    <Galeria midias={caso.midias} />
+                </SecaoCaso>
+            )}
+
+            {caso.dialogo && (
+                <SecaoCaso titulo="Abertura de chamado por voz">
+                    <p className="mb-6">
+                        O diálogo conduz o editor em etapas, com uma pergunta por vez, até a confirmação do envio.
+                        Em cada etapa, o Echo Show mostra na tela as opções disponíveis, e o editor responde por
+                        voz, dizendo, por exemplo, apenas o número da opção.
+                    </p>
+                    <Conversa mensagens={caso.dialogo} />
+                </SecaoCaso>
+            )}
 
             {/* CONTRIBUIÇÕES */}
             <SecaoCaso titulo="O que desenvolvi">
