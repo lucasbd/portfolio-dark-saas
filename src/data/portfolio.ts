@@ -6,6 +6,7 @@ export interface Projeto {
   tecnologias: string[]
   link?: string // "?" = opcional: nem todo projeto tem link público
   caso?: string // slug do estudo de caso, se o projeto tiver uma página própria
+  repositorio?: string // link do código no GitHub, se for público
 }
 
 export const projetos: Projeto[] = [
@@ -41,6 +42,8 @@ export const projetos: Projeto[] = [
     "ExcelJS",
     "Cloudflare Pages",
   ],
+  link: "https://seusaldo.pages.dev",
+  repositorio: "https://github.com/lucasbd/finance-app",
 },
   {
     titulo: "IT Tools",

@@ -27,7 +27,7 @@ export default function Projetos() {
               ))}
             </ul>
 
-            {(projeto.caso || projeto.link) && (
+            {(projeto.caso || projeto.link || projeto.repositorio) && (
               <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm font-medium">
                 {projeto.caso && (
                   <Link
@@ -44,9 +44,22 @@ export default function Projetos() {
                     href={projeto.link}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Abrir ${projeto.titulo} (nova aba)`}
                     className="text-zinc-400 transition hover:text-zinc-50"
                   >
                     Ver projeto ↗
+                  </a>
+                )}
+
+                {projeto.repositorio && (
+                  <a
+                    href={projeto.repositorio}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Código de ${projeto.titulo} no GitHub (nova aba)`}
+                    className="text-zinc-400 transition hover:text-zinc-50"
+                  >
+                    Código ↗
                   </a>
                 )}
               </div>
