@@ -45,7 +45,7 @@ export default function Projetos() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Abrir ${projeto.titulo} (nova aba)`}
-                    className="text-zinc-400 transition hover:text-zinc-50"
+                    className="text-blue-400 transition hover:text-blue-300"
                   >
                     Ver projeto →
                   </a>
@@ -57,7 +57,7 @@ export default function Projetos() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Código de ${projeto.titulo} no GitHub (nova aba)`}
-                    className="text-zinc-400 transition hover:text-zinc-50"
+                    className="text-blue-400 transition hover:text-blue-300"
                   >
                     Código →
                   </a>
