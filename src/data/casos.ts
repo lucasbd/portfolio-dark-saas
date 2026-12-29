@@ -200,7 +200,14 @@ export const financeApp: EstudoDeCaso = {
     "Levar parte dos cálculos para o servidor, para contas com histórico muito grande.",
     "Configurar um SMTP próprio para os e-mails de autenticação.",
   ],
-  midias: [], // prints com dados fictícios (próxima etapa)
+  midias: [
+  { tipo: "imagem", src: "/casos/finance-app/01-dashboard.png", legenda: "Dashboard com divisão 50/30/20, despesas por categoria e receitas e despesas por mês." },
+  { tipo: "imagem", src: "/casos/finance-app/02-nova-transacao.png", legenda: "Lançamento de receitas e despesas, com parcelamento e marcação de compra no crédito." },
+  { tipo: "imagem", src: "/casos/finance-app/03-historico.png", legenda: "Histórico com filtros por período e tipo. Despesas parceladas viram um lançamento por mês." },
+  { tipo: "imagem", src: "/casos/finance-app/04-limites-por-categoria.png", legenda: "Gastos por subcategoria no mês, com definição de limites mensais." },
+  { tipo: "imagem", src: "/casos/finance-app/05-relatorios.png", legenda: "Relatórios por período, com insights e resumo analítico das maiores subcategorias." },
+  { tipo: "imagem", src: "/casos/finance-app/06-exportacao.png", legenda: "Exportação das transações em Excel ou CSV, por mês ou ano." },
+],
 }
 
 // Lista de todos os casos. Cada projeto novo entra aqui.
