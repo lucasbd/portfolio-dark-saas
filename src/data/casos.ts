@@ -14,6 +14,8 @@ export interface EstudoDeCaso {
     proximasEvolucoes: string[]
     midias: { tipo: "imagem" | "video"; src: string; legenda: string }[]
     dialogo?: { de: "usuario" | "alexa", texto: string }[]
+    tituloProblema?: string // título da seção "O problema" (padrão: "O problema")
+
 }
 
 export const toNaIlha: EstudoDeCaso = {
@@ -108,9 +110,101 @@ export const toNaIlha: EstudoDeCaso = {
     ],
 }
 
+export const financeApp: EstudoDeCaso = {
+  slug: "finance-app",
+  titulo: "Finance App: controle financeiro pessoal",
+  resumo:
+    "Aplicação web de controle financeiro pessoal, com autenticação, isolamento de dados por usuário no banco, parcelamento calculado em centavos, limites mensais por subcategoria, relatórios e exportação em Excel e CSV. Publicada no Cloudflare Pages, com código aberto no GitHub.",
+  contexto:
+    "Projeto pessoal desenvolvido para praticar o que aprendi no curso Full Stack. Construí a aplicação com React, TypeScript e Supabase, com o apoio do ChatGPT para implementar, aprender e depurar. Antes de abrir o código, fiz uma auditoria de segurança do histórico do repositório e das dependências.",
+  tituloProblema: "Objetivo",
+  problema: [
+    "Construir uma aplicação completa, da interface ao banco de dados, com autenticação e regras de negócio reais.",
+    "Garantir que cada usuário acesse apenas os próprios dados, com a segurança aplicada no banco, e não só na interface.",
+    "Calcular valores e datas financeiras sem erros de arredondamento ou de fuso horário.",
+    "Publicar a aplicação e o código com segurança: sem chaves no repositório e com dependências auditadas.",
+  ],
+  solucao:
+    "Uma aplicação React que consome o Supabase diretamente: autenticação e PostgreSQL com Row Level Security para os dados, e Edge Functions para as operações que precisam rodar no servidor, como o envio de e-mail de contato e a exclusão de conta. A interface é hospedada no Cloudflare Pages, e saldo, gráficos e relatórios são calculados no navegador a partir das transações do usuário.",
+  oQueEuFiz: [
+    "Fluxo de conta completo: cadastro com confirmação por e-mail, login, recuperação de senha, rotas privadas e exclusão da própria conta com confirmação digitada.",
+    "Lançamento de receitas e despesas com valor mascarado em reais, despesas parceladas (uma transação por parcela, com data mensal) e marcação de compras no cartão de crédito.",
+    "Dashboard com saldo que pode ser ocultado, gráficos por categoria e por subcategoria, receitas e despesas por mês e limites mensais com barra de progresso.",
+    "Relatórios por período (30 dias, 90 dias, 1 ano ou personalizado), com ranking das maiores subcategorias e evolução agrupada por dia, semana ou mês conforme o tamanho do período.",
+    "Exportação em Excel (.xlsx) e CSV, por mês ou ano e por tipo de transação.",
+    "Gestão de categorias e subcategorias, com criação automática das categorias padrão no primeiro acesso.",
+    "Duas Edge Functions no Supabase: envio do formulário de contato pelo Resend e exclusão da conta do usuário autenticado.",
+    "Correções de cálculo e de datas, segredos fora do código e auditoria do histórico do Git e das dependências antes de publicar o repositório.",
+  ],
+  desafios: [
+    {
+      titulo: "Isolamento de dados no banco",
+      descricao:
+        "As consultas do app não filtram por usuário: quem garante que cada pessoa veja apenas os próprios dados são as políticas de Row Level Security do PostgreSQL (auth.uid() = user_id). A segurança fica no banco, e não depende do código da interface.",
+    },
+    {
+      titulo: "Datas sem erro de fuso horário",
+      descricao:
+        "As datas são tratadas pelos números do formato AAAA-MM-DD, sem criar objetos Date a partir do texto, para que o fuso nunca desloque o dia. A soma de meses respeita o último dia do mês: 31/01 mais um mês resulta em 28/02.",
+    },
+    {
+      titulo: "Parcelamento em centavos",
+      descricao:
+        "O total é dividido em centavos inteiros e a sobra é somada à primeira parcela. Assim, R$ 100,00 em 3 vezes vira R$ 33,34 + R$ 33,33 + R$ 33,33, e a soma sempre fecha com o valor da compra.",
+    },
+    {
+      titulo: "Categorias que preservam o histórico",
+      descricao:
+        "Cada categoria tem um código interno fixo, e é ele que as transações e os limites guardam. Renomear muda só o nome exibido. Remover apenas desativa a categoria, e criar outra com o mesmo nome a reativa.",
+    },
+    {
+      titulo: "Exclusão de conta no servidor",
+      descricao:
+        "A Edge Function delete-account identifica o usuário pelo token da sessão, nunca por um dado enviado na requisição. As chaves estrangeiras com ON DELETE CASCADE removem transações, categorias e limites junto com a conta.",
+    },
+    {
+      titulo: "Formulário de contato protegido",
+      descricao:
+        "A função de contato valida os campos, limita o tamanho, escapa o HTML e usa um campo isca (honeypot) contra robôs. Os limites de tamanho também são aplicados no banco de dados.",
+    },
+  ],
+  beneficios: [
+    "Aplicação publicada e funcional, com código aberto no GitHub.",
+    "Dados de cada usuário isolados no banco por Row Level Security.",
+    "Repositório sem chaves, tokens ou senhas, com histórico auditado antes da publicação.",
+    "Dependências auditadas com npm audit, sem vulnerabilidades conhecidas na data da auditoria.",
+    "Documentação com decisões técnicas, segurança e limitações conhecidas.",
+  ],
+  tecnologias: [
+    "React 19",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS 4",
+    "React Router 7",
+    "Recharts",
+    "ExcelJS",
+    "Supabase Auth",
+    "PostgreSQL + RLS",
+    "Supabase Edge Functions",
+    "Resend",
+    "Cloudflare Pages",
+  ],
+  observacoes: [
+    "Projeto de portfólio: ao testar, use dados fictícios. A conta pode ser excluída a qualquer momento em Configurações.",
+    "Versão atual: v0.8.0.",
+  ],
+  proximasEvolucoes: [
+    "Testes automatizados.",
+    "Resolver as pendências do ESLint, como regras de React Hooks e uso de any.",
+    "Versionar o esquema do banco e as políticas de RLS no repositório.",
+    "Levar parte dos cálculos para o servidor, para contas com histórico muito grande.",
+    "Configurar um SMTP próprio para os e-mails de autenticação.",
+  ],
+  midias: [], // prints com dados fictícios (próxima etapa)
+}
 
 // Lista de todos os casos. Cada projeto novo entra aqui.
-export const casos: EstudoDeCaso[] = [toNaIlha]
+export const casos: EstudoDeCaso[] = [toNaIlha, financeApp]
 
 // Procura um caso pelo slug. Devolve undefined se não existir.
 export function buscarCaso(slug: string): EstudoDeCaso | undefined {

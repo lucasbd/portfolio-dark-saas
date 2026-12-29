@@ -59,7 +59,7 @@ usePagina(
             </SecaoCaso>
 
             {/* PROBLEMA*/}
-            <SecaoCaso titulo="O Problema">
+            <SecaoCaso titulo={caso.tituloProblema ?? "O problema"}>
                 <ul className="list-disc space-y-3 pl-5">
                     {caso.problema.map((item) => (
                         <li key={item}> {item}</li>

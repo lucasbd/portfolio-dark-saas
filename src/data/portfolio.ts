@@ -42,6 +42,7 @@ export const projetos: Projeto[] = [
     "ExcelJS",
     "Cloudflare Pages",
   ],
+  caso: "finance-app",
   link: "https://seusaldo.pages.dev",
   repositorio: "https://github.com/lucasbd/finance-app",
 },
