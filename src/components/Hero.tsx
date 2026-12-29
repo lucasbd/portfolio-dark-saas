@@ -4,21 +4,18 @@ export default function Hero () {
     return (
         <section
         id="inicio"
-        className="bg-[radial-gradient(ellipse_at_top,#1e3a8a_0%,#09090b_65%)] px-6 pt-24 pb-20 text-center">
-            <span className="inline-block rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-400">
-                🚀 Pós em DevOps & Cloud em andamento
-            </span>
+        className="bg-[radial-gradient(ellipse_at_top,#1e3a8a_0%,#09090b_65%)] px-6 pt-20 pb-16 text-center">
+           
             <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">
-                Do código à{" "}
+                Aplicações web, automação e{" "}
                 <span className="bg-linear-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
-                    nuvem
+                    cloud
                 </span>
-                , com automação e IA
+                , com a visão de quem opera sistemas em produção.
             </h1>
 
             <p className="mx-auto mt-5 max-w-xl text-zinc-400">
-                Desenvolvedor Full Stack e Analista de Plataformas. Construo projetos reais
-                integrando AWS, Google Cloud, OpenAI e pipelines de deploy.
+                Desenvolvedor Full Stack com experiência em redes e infraestrutura. Projetos envolvendo React, TypeScript, automação, serviços em nuvem e inteligência artificial.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
